@@ -12,7 +12,7 @@ In ItemPrices, "Enable totals: slice last" is disabled
 ```ql
 SELECT * FROM InformationRegister.ItemPrices.SliceLast(, Dimension = &Dimension)
 
-SELECT 
+SELECT
 	* 
 FROM 
 InformationRegister.ItemPrices.SliceLast(, CommonAttributeIndependentAndCompatible = &Parameter)
