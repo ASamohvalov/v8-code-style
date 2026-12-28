@@ -58,7 +58,7 @@ public class PeriodicInfoRegisterTotalsDisabledCheck
     private static final String SLICE_LAST = "slicelast"; //$NON-NLS-1$
     private static final String SLICE_LAST_RU = "срезпоследних"; //$NON-NLS-1$
 
-    private static final String ATTRIBUTE_NAME = "attribute"; //$NON-NLS-1$
+    private static final String PARAMETER_NAME = "skippedPeriodicRegisters"; //$NON-NLS-1$
     private static final String DELIMITER = ","; //$NON-NLS-1$
     private static final String DEFAULT_PARAMETERS = ""; //$NON-NLS-1$
 
@@ -83,7 +83,7 @@ public class PeriodicInfoRegisterTotalsDisabledCheck
         builder.title(Messages.PeriodicInfoRegisterTotalsNotEnabledCheck_Title)
             .description(Messages.PeriodicInfoRegisterTotalsNotEnabledCheck_Description)
             .complexity(CheckComplexity.NORMAL)
-            .parameter(ATTRIBUTE_NAME, String.class, DEFAULT_PARAMETERS,
+            .parameter(PARAMETER_NAME, String.class, DEFAULT_PARAMETERS,
                 Messages.PeriodicInfoRegisterTotalsNotEnabledCheck_ParameterTitle)
             .severity(IssueSeverity.MINOR)
             .issueType(IssueType.CODE_STYLE)
@@ -127,7 +127,7 @@ public class PeriodicInfoRegisterTotalsDisabledCheck
 
     private boolean isSkippedRegister(ICheckParameters parameters, InformationRegister informationRegister)
     {
-        for (String parameter : parameters.getString(ATTRIBUTE_NAME).split(DELIMITER))
+        for (String parameter : parameters.getString(PARAMETER_NAME).split(DELIMITER))
         {
             String trimmed = parameter.trim();
             if (trimmed.equalsIgnoreCase(informationRegister.getName()))
